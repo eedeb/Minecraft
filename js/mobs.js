@@ -72,7 +72,8 @@ const MODELS = {
   },
   sheep(g) {
     const wool = 0xe8e8e8, skin = 0xd9c2a7;
-    g.add(box(0.75, 0.55, 1.1, wool, 0, 0.72, 0.05));
+    const body = box(0.75, 0.55, 1.1, wool, 0, 0.72, 0.05);
+    g.add(body);
     const head = box(0.32, 0.32, 0.35, skin, 0, 0.95, -0.68);
     eyes(head, 0.16, -0.18);
     g.add(head);
@@ -81,7 +82,7 @@ const MODELS = {
       leg(0.14, 0.45, skin, -0.2, 0.45, 0.38), leg(0.14, 0.45, skin, 0.2, 0.45, 0.38),
     ];
     legs.forEach(l => g.add(l));
-    return { legs, head };
+    return { legs, head, body };
   },
   cow(g) {
     const body = 0x5d3f28, face = 0xcfc5b8;
@@ -211,6 +212,8 @@ export class Mob {
     this.flashT = 0;
     this.burnT = 0;
     this.dead = false;
+    this.sheared = false;
+    this.regrowT = 0;
 
     this.group = new THREE.Group();
     this.parts = MODELS[type](this.group);
@@ -228,6 +231,15 @@ export class Mob {
   update(dt, ctx) {
     const { world, player, daylight, time } = ctx;
     if (!world.hasDataAt(this.pos.x, this.pos.z)) return; // chunk unloaded: freeze
+
+    if (this.type === 'sheep' && this.sheared && !this.dead) {
+      this.regrowT -= dt;
+      const x = Math.floor(this.pos.x), y = Math.floor(this.pos.y - 0.1), z = Math.floor(this.pos.z);
+      if (this.regrowT <= 0 && world.getBlock(x, y, z) === B.GRASS) {
+        world.setBlock(x, y, z, B.DIRT);
+        this.setSheared(false);
+      }
+    }
 
     this.jumpCd -= dt;
     this.attackCd -= dt;
@@ -382,6 +394,26 @@ export class Mob {
     }
   }
 
+  setSheared(sheared) {
+    if (this.type !== 'sheep') return;
+    this.sheared = sheared;
+    this.regrowT = sheared ? 30 + Math.random() * 30 : 0;
+    const body = this.parts.body;
+    body.scale.setScalar(sheared ? 0.85 : 1);
+    const material = this.mats.find(entry => entry.m === body.material);
+    if (material) {
+      material.c = sheared ? 0xd9c2a7 : 0xe8e8e8;
+      if (this.flashT <= 0) material.m.color.setHex(material.c);
+    }
+  }
+
+  shear(drops) {
+    if (this.type !== 'sheep' || this.dead || this.sheared) return false;
+    this.setSheared(true);
+    drops.spawn(B.WOOL, 1 + Math.floor(Math.random() * 3), this.pos.x, this.pos.y + 0.7, this.pos.z);
+    return true;
+  }
+
   wander(dt) {
     this.idleT -= dt;
     if (this.moveT > 0) {
@@ -510,6 +542,7 @@ export class MobManager {
           if (ctx.sfx) ctx.sfx.pop();
           if (ctx.drops) {
             for (const [id, min, max] of DROP_TABLE[m.type] || []) {
+              if (m.type === 'sheep' && m.sheared && id === B.WOOL) continue;
               const n = min + Math.floor(Math.random() * (max - min + 1));
               if (n > 0) ctx.drops.spawn(id, n, m.pos.x, m.pos.y + 0.4, m.pos.z);
             }

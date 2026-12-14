@@ -1915,6 +1915,21 @@ let fishingCastAt = null;
 function useHeld() {
   if (player.dead || invOpen) return;
   const hit = currentTarget();
+  const id = heldId();
+  if (id === I.SHEARS) {
+    const eye = player.eye(), dir = player.forwardDir();
+    const mobHit = mobs.raycast(eye.x, eye.y, eye.z, dir.x, dir.y, dir.z, MOB_REACH);
+    if (mobHit && (!hit || mobHit.t < hit.t)) {
+      if (mobHit.mob.shear(drops)) { swingT = 0; sfx.shear(); }
+      return;
+    }
+    if (hit && hit.id === B.PUMPKIN) {
+      world.setBlock(hit.x, hit.y, hit.z, B.CARVED_PUMPKIN);
+      swingT = 0;
+      sfx.shear();
+      return;
+    }
+  }
   // interacting with a crafting table / furnace takes precedence
   if (hit && hit.t < 5) {
     if (hit.id === B.CRAFTING_TABLE) { placingHeld = false; openInventory('table'); return; }
@@ -1957,7 +1972,6 @@ function useHeld() {
       return;
     }
   }
-  const id = heldId();
   const it = ITEMS[id];
   if (!it) return;
 

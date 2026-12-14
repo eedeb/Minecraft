@@ -30,6 +30,7 @@ export const sfx = {
   hurt: () => tone('sawtooth', 300, 90, 0.22, 0.18),
   pop: () => tone('square', 380, 900, 0.09, 0.12),
   hit: () => tone('square', 120, 60, 0.08, 0.12),
+  shear: () => tone('sawtooth', 900, 400, 0.1, 0.08),
   splash: () => tone('sawtooth', 500, 100, 0.25, 0.06),
   pickup: () => tone('square', 700 + Math.random() * 200, 1100, 0.08, 0.08),
   eat: () => { tone('square', 90, 60, 0.09, 0.1); setTimeout(() => tone('square', 80, 55, 0.09, 0.1), 120); },

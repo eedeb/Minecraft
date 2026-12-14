@@ -24,6 +24,7 @@ export const B = {
   LADDER: 105, // 4 facings: 105..108
   DOOR: 109,   // bottom halves: closed 109..112, open 113..116 (by facing)
   DOOR_TOP: 117, DOOR_TOP_OPEN: 118,
+  CARVED_PUMPKIN: 119,
 };
 
 export const TILE = {
@@ -49,6 +50,7 @@ export const TILE = {
   ICON_SLAB_STONE_BRICK: 95, ICON_SLAB_BRICK: 96, ICON_SLAB_SANDSTONE: 97,
   ICON_STAIR_OAK: 98, ICON_STAIR_COBBLE: 99, ICON_STAIR_STONE_BRICK: 100, ICON_STAIR_BRICK: 101,
   LADDER: 102, DOOR_BOTTOM: 103, DOOR_TOP: 104, ICON_DOOR: 105,
+  CARVED_PUMPKIN: 106,
 };
 
 export const WOOL_COLORS = [
@@ -128,6 +130,7 @@ def(B.BIRCH_PLANK, 'Birch Planks', TILE.BIRCH_PLANK, TILE.BIRCH_PLANK, TILE.BIRC
 def(B.SPRUCE_LOG, 'Spruce Log', TILE.LOG_TOP, TILE.LOG_TOP, TILE.SPRUCE_LOG);
 def(B.SPRUCE_PLANK, 'Spruce Planks', TILE.SPRUCE_PLANK, TILE.SPRUCE_PLANK, TILE.SPRUCE_PLANK);
 def(B.PUMPKIN, 'Pumpkin', TILE.PUMPKIN_TOP, TILE.PUMPKIN_TOP, TILE.PUMPKIN_SIDE);
+def(B.CARVED_PUMPKIN, 'Carved Pumpkin', TILE.PUMPKIN_TOP, TILE.PUMPKIN_TOP, TILE.CARVED_PUMPKIN);
 def(B.MELON, 'Melon', TILE.MELON_TOP, TILE.MELON_TOP, TILE.MELON_SIDE);
 def(B.HAY, 'Hay Bale', TILE.HAY_TOP, TILE.HAY_TOP, TILE.HAY_SIDE);
 def(B.SNOW_BLOCK, 'Snow Block', TILE.SNOW, TILE.SNOW, TILE.SNOW);
@@ -587,6 +590,14 @@ export function buildAtlas() {
       return [...jitter([224, 130, 36], 9), 255];
     },
     [TILE.PUMPKIN_SIDE]: (x) => {
+      if (x % 5 === 4) return [...jitter([190, 100, 22], 8), 255];
+      return [...jitter([226, 132, 38], 10), 255];
+    },
+    [TILE.CARVED_PUMPKIN]: (x, y) => {
+      const eye = y >= 4 && y <= 6 && ((x >= 3 && x <= 5) || (x >= 10 && x <= 12));
+      const mouth = (y === 10 && x >= 3 && x <= 12) ||
+        (y === 9 && (x === 3 || x === 12)) || (y === 11 && x >= 5 && x <= 10);
+      if (eye || mouth) return [...jitter([72, 38, 12], 5), 255];
       if (x % 5 === 4) return [...jitter([190, 100, 22], 8), 255];
       return [...jitter([226, 132, 38], 10), 255];
     },

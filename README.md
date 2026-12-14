@@ -13,6 +13,7 @@ A 3D Minecraft clone that runs entirely in the browser. No build step, no depend
 - **Survival mining** — blocks take time to break (with crack animation); stone and ores require a pickaxe of the right tier to drop anything
 - **Minecraft-style inventory** — 36 slots (27 + 9 hotbar) with 64-stack limits, a mouse cursor stack, drag-to-distribute, right-click splitting, shift-click quick-move, double-click collect, tooltips, and Q to drop; craft in the 2×2 grid or build a **crafting table** for the 3×3 grid and advanced recipes
 - **Tools** — pickaxes, axes, and shovels mine their blocks much faster; swords hit harder
+- **Shears** — craft with 2 iron ingots diagonally, then right-click sheep for 1–3 wool or pumpkins to carve them; sheep regrow wool after grazing on grass
 - **Mobs & drops** — pigs, sheep, and cows wander the world and drop food and wool; zombies spawn at night, chase you, and burn at dawn
 - **Hunger** — a Minecraft-style hunger/saturation system: sprinting, jumping, and fighting make you hungry; keep the bar high to regenerate health, let it empty and you'll starve
 - **Food & cooking** — mobs drop raw meat; cook it in a furnace for much better food (plus apples and questionable rotten flesh)
@@ -46,7 +47,7 @@ A 3D Minecraft clone that runs entirely in the browser. No build step, no depend
 | **Ctrl / double-tap W** | Sprint (on Windows, use fullscreen or double-tap W — windowed Ctrl+W closes the tab) |
 | **⛶ Fullscreen button** | Fullscreen + keyboard lock — captures most browser shortcuts while playing |
 | **Hold left click** | Mine block / attack mob |
-| **Right click** | Place block / eat food / use crafting table; hold with a shield selected to block attacks |
+| **Right click** | Place block / eat food / use crafting table / shear sheep or carve pumpkins; hold with a shield selected to block attacks |
 | **E** | Open inventory & 2×2 crafting |
 | **Q / Ctrl+Q** | Drop one / whole stack (held or hovered item) |
 | **Middle click** | Pick targeted block |

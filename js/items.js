@@ -21,7 +21,7 @@ export const I = {
   BLAZE_POWDER: 245, EYE_OF_ENDER: 246,
   STRING: 247, BOW: 248, ARROW: 249,
   GOLD_INGOT: 250, RAW_GOLD: 251, REDSTONE: 252, LAPIS: 253, EMERALD: 254, QUARTZ: 255,
-  GUNPOWDER: 256, SHIELD: 257, FISHING_ROD: 258, RAW_FISH: 259,
+  GUNPOWDER: 256, SHIELD: 257, FISHING_ROD: 258, RAW_FISH: 259, SHEARS: 260,
 };
 
 export const ARMOR_SLOTS = ['head', 'chest', 'legs', 'feet'];
@@ -73,6 +73,7 @@ ITEMS[I.STRING] = mat('String', 'material'); // dropped by spiders
 ITEMS[I.GUNPOWDER] = mat('Gunpowder', 'material'); // dropped by creepers
 ITEMS[I.SHIELD] = mat('Shield', 'shield', { stack: 1 });
 ITEMS[I.FISHING_ROD] = mat('Fishing Rod', 'fishing_rod', { stack: 1 });
+ITEMS[I.SHEARS] = mat('Shears', 'shears', { stack: 1 });
 ITEMS[I.RAW_FISH] = mat('Raw Fish', 'food', { hunger: 2, sat: 1.2 });
 ITEMS[I.BOW] = mat('Bow', 'bow', { stack: 1 }); // right-click to shoot arrows
 ITEMS[I.ARROW] = mat('Arrow', 'material');
@@ -235,6 +236,7 @@ export const MINING = {
   [B.SPRUCE_LOG]: { hand: 3, tool: 'axe', tier: 0, drop: () => [B.SPRUCE_LOG, 1] },
   [B.SPRUCE_PLANK]: { hand: 3, tool: 'axe', tier: 0, drop: () => [B.SPRUCE_PLANK, 1] },
   [B.PUMPKIN]: { hand: 1.4, tool: 'axe', tier: 0, drop: () => [B.PUMPKIN, 1] },
+  [B.CARVED_PUMPKIN]: { hand: 1.4, tool: 'axe', tier: 0, drop: () => [B.CARVED_PUMPKIN, 1] },
   [B.MELON]: { hand: 1.4, tool: 'axe', tier: 0, drop: () => [B.MELON, 1] },
   [B.HAY]: { hand: 0.75, tool: null, tier: 0, drop: () => [B.HAY, 1] },
   [B.SNOW_BLOCK]: { hand: 0.75, tool: 'shovel', tier: 0, drop: () => [B.SNOW_BLOCK, 1] },
@@ -353,6 +355,7 @@ export const RECIPES = [
   shaped(B.TORCH, 4, ['C', 'S'], { C: I.CHARCOAL, S: I.STICK }),
   ...toolRecipes,
   shaped(I.BUCKET, 1, ['I.I', '.I.'], { I: I.IRON_INGOT }),
+  shaped(I.SHEARS, 1, ['.I', 'I.'], { I: I.IRON_INGOT }),
   shaped(I.SHIELD, 1, ['PIP', 'PPP', '.P.'], { P: B.PLANK, I: I.IRON_INGOT }),
   shapeless(I.FLINT_STEEL, 1, [I.IRON_INGOT, I.COAL]),
   shaped(I.BOW, 1, ['.ST', 'S.T', '.ST'], { S: I.STICK, T: I.STRING }),
@@ -590,6 +593,14 @@ ITEM_STENCILS[I.FLINT_STEEL] = {
     '.....fff....', '....ff......', '............', '............',
   ],
   pal: { m: '#b8b8be', f: '#4a4a52' },
+};
+ITEM_STENCILS[I.SHEARS] = {
+  rows: [
+    '.........mm.', '........mm..', '..mm...mm...', '.m..m.mm....',
+    '.m..mmm.....', '..mmmm......', '...mmm......', '..mm.mm.....',
+    '.mm...mm....', '.m.....m....', '..mm.mm.....', '............',
+  ],
+  pal: { m: '#b8b8be' },
 };
 ITEM_STENCILS[I.ENDER_PEARL] = {
   rows: [
